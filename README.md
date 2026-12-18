@@ -3,20 +3,20 @@ dotfiles
 
 This is my dotfiles repo to quickly clone and get started on a new computer and to hold my settings in case I lose anything or my computer dies. There is void-installer.sh (or installer.sh in other branches) to simplify the install process and make it less manual. 
 
+I have multiple computers and currently use both Void Linux (independent distro) and antiX Linux (Debian-derived).
+
 ## Environment
 
 * [Void Linux](https://voidlinux.org) distro 
-* i3 window manager
+* [antiX Linux](https://antixlinux.com/)
+* [i3 window manager](https://i3wm.org/)
 * [Fish shell](https://fishshell.com/) (intuitive, with vim-keys support)
 * [Dvorak](https://en.wikipedia.org/wiki/Dvorak_keyboard_layout) keyboard layout
-* [Neovim](https://neovim.io) editor
+* [Vim classic](https://vim-classic.org/)
 * [ulauncher](https://ulauncher.io) for app launching (Ctrl-Space)
 * [Kitty](https://sw.kovidgoyal.net/kitty/) terminal (Ctrl-Enter)
-* [Thunderbird](https://www.thunderbird.net) for email
-* [Document Reader](https://help.gnome.org/users/evince/stable/) aka evince PDF reader. Small, intuitive, supports vim bindings.
 * [Files](https://apps.gnome.org/Nautilus/) aka nautilus file manager (Ctrl-N)
 * Firefox browser (http) and amfora client (gemini)
-* lxdm display manager
 
 ![My destkop](void.jpg)  
 *Void linux + i3. on left: fastfetch on top, neovim below, both in kitty terminals. on right, Falkon browser. bottom bar is polybar.*  
@@ -26,7 +26,11 @@ This is my dotfiles repo to quickly clone and get started on a new computer and 
 
 ### Void
 
-I run this same system on my laptop, my studio alienware desktop, and on my test raspberry pi, which is a testament to Void Linux's flexibility, efficiency and stability. The i3 config and installed software could be dropped in to another Linux distro. For example, I previously ran Regolith Linux, a Ubuntu + Gnome + i3 spin of Ubuntu, until I found it too difficult to make customizations. Also, I wanted a stable rolling release distro. For newbies to Linux, I do recommend Ubuntu/Debian. I run alpine linux on iOS in a VM. But everything else I run Void.
+Void runs fast on laptop, desktop and even a generation 1 raspberry pi, a testament to its flexibility, efficiency and stability. Void has its own repos. "Stable rolling release." runit init system. Audio usually needs to be setup, along with chrony for time/date sync.
+
+### antiX
+
+Easier setup, nearly no consultation with a manual needed. Debian repository access. runit init system. Generally takes me an extra step or two to ste up audio.
 
 ### Fish Shell notes
 
@@ -34,14 +38,12 @@ I run this same system on my laptop, my studio alienware desktop, and on my test
 * ```fish_config``` to launch web browser to select Terminal fonts, colors, prompts, functions, etc. 
 * I'm using the fisher plugin manager, primarily to install [z](https://github.com/jethrokuan/z) jump command. Also useful installing various powerline bars, prompts.
 * Built-in syntax highlighting of commands.
-* I have vimkeys on in Fish option. Fish shows what mode you are in and works well with autocomplete. Set ```
-fish_vi_key_bindings``` inside config.fish
+* I have vimkeys on in Fish option. Fish shows what mode you are in and works well with autocomplete. Set ```fish_vi_key_bindings``` inside config.fish
 * Any newly opened terminal will autostart inside the last used directory. See ```.config/fish/conf.d/starting_dir.fish``` for details.
 
 ### Essential command line programs
 
-* ```nvim``` the Neovim text editor. 
-* ```z``` directory jumping navigation. I use this instead of ```cd``` much of the time. [info](https://github.com/jethrokuan/z)
+* I use the non-slop Vim classic.
 * ```tldr``` command line helper which lists how to use most command line software. [info](https://tldr.sh/)
 * ```vimwiki``` which I use to create and edit a huge personal wiki file for notes, brainstorming, copying down info, listing movies to watch, books I've read, etc etc. [info](https://opensource.com/article/18/6/vimwiki-gitlab-notes)
 * ```pyradio``` which I use to stream music. See [my article](https://opensource.com/article/19/11/pyradio).
@@ -57,40 +59,12 @@ In fish, you add to your PATH in `config.fish`, located at ```~/.config/fish/con
 ## Aliases / Fish Functions
 Rather than bash aliases, fish shell uses functions, stored in ```~/.config/fish/functions/```
 
-Current-ish list:
-- `ansiweather` - simplifies the command to grab the weather and display a 5 day local weather forecast one-liner
-- `backitup` - wrapper around rsync for backing up my computers
-- `bandcamp` - specify url of bandcamp album to play on the commandline via player. no error handling at this point. PgUp/PgDown to navigate tracks.
-- `battery` - current battery state and percentage
-- `calm` - plays some brown noise with sox, sounds like calm ocean waves
-- `copy <filename>` - Copies contents of file to the computer's clipboard
-- `dirsize` - Lists current directory size and size of any enclosed sub-directories
-- `dither <filename>` - Resizes, converts to grayscale, and turns image into a dithered gif
-- `dvorak` - switches keyboard map to dvorak
-- `img <image_file>` - opens specified image file in the CLI using w3m-img, inspired by fff
-- `epubmobile url` - downloads specified article (html link) to Bookmobile's epubs folder and saves in proper format
-- `filecount` - basically a one-liner that uses wordcount to count the number of files in your current folder.
-- `filesize` - lists size of all files in current directory
-- `fisher` - installed when you install [fisher](https://github.com/jorgebucaran/fisher) Fish package manager. `fisher add [packagename]`. Find packages [here](https://github.com/jorgebucaran/awesome-fish). `fisher ls` to list installed.
-- `newbackground` - change desktop to random background image, via feh
-- `open` - mimics the Mac open command. Essentially just an alias to Linux equivalent `xdg-open`.
-- `pdfsplit <input.pdf> <starting-page-num> <ending-page-num> <output.pdf>` - Using ghostscript, this oneliner can excerpt any subsection out of a pdf doc.
-- `thesaurus <word>` - wrapper around [moby](https://moby-thesaurus.org/) offline thesaurus dictionary
-- `qwerty` - switches keyboard map to qwerty  
-- `rm` - this adds an extra confirmation prompt when I try to delete anything in the Terminal. Can be over-ridden with `rm -rf` if I'm really surely sure.
-- `vim` - remap so instead launches Neovim. 
-- `weather` - runs curl to pull down the weather from wttr.in - location i think determined via ip address?
-- `z [directory]` - this *essential* function is actually installed through [fisher](https://github.com/jorgebucaran/fisher). It lets you type `z homework` and it auto `cd` jumps you into the proper folder, based on recency.
-
 ## Config files
 The config files in this repo are inside config, but should be titled .config with the dot and located at `~/.config`. 
 
-### Neovim
-Instead of vim's vimrc I have an init.lua file at ~/.config/nvim. The file is fairly minimal and fully commented. I am using the [Plug](https://github.com/junegunn/vim-plug) plugin manager. I set neovim (nvim) as my $EDITOR in the .fish_config file. I have a function that launches nvim when I type vim.
+## Vim
 
-Rather than tmux multiplexer or properly managing buffers in Vim/Neovim I just open new tabs in my terminal kitten, switch between them with the Alt keys, and can copy and paste between them using the normal y/ank and p/aste because of a setting I added to my Neovim config that lets me paste text from anywhere on my computer inside Neovim now. This relies (on my computer) on the installed program xclip.
-
-I type in Dvorak on my computer and I've found Dvorak is fine for Vim without any need for remapping keys. Have used this setup for over a decade with no complaints.
+I use vim-plug for managing plugins.
 
 ### Plug-ins
 
@@ -124,4 +98,4 @@ i3 is a nice window manager but there's a trick to configuring it for use on Dvo
 
 ### /etc/X11/xorg.conf.d/dvorak.conf
 
-My Dvorak input settings and remapping of caps-lock to escape are here.
+My Dvorak input settings and remapping of caps-lock to escape are here for Void.
