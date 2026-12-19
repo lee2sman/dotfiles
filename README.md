@@ -1,21 +1,21 @@
 dotfiles
 ========
 
-This is my dotfiles repo to quickly clone and get started on a new computer and to hold my settings in case I lose anything or my computer dies. There is void-installer.sh (or installer.sh in other branches) to simplify the install process and make it less manual. 
+This is my dotfiles repo to quickly clone and get started on a new computer and to hold my settings in case I lose anything or my computer dies. 
 
-I have multiple computers and currently use both Void Linux (independent distro) and antiX Linux (Debian-derived).
+I have multiple computers and currently use both Void Linux (independent distro, with runit init) and antiX Linux (Debian-derived and optimized for older machines, with runit as init). 
 
 ## Environment
 
 * [Void Linux](https://voidlinux.org) distro 
-* [antiX Linux](https://antixlinux.com/)
+* [antiX Linux](https://antixlinux.com/) distro
 * [i3 window manager](https://i3wm.org/)
-* [Fish shell](https://fishshell.com/) (intuitive, with vim-keys support)
+* [Fish shell](https://fishshell.com/) 
 * [Dvorak](https://en.wikipedia.org/wiki/Dvorak_keyboard_layout) keyboard layout
-* [Vim classic](https://vim-classic.org/)
-* [ulauncher](https://ulauncher.io) for app launching (Ctrl-Space)
-* [Kitty](https://sw.kovidgoyal.net/kitty/) terminal (Ctrl-Enter)
-* [Files](https://apps.gnome.org/Nautilus/) aka nautilus file manager (Ctrl-N)
+* [Vim classic](https://vim-classic.org/) - non-slopped version of Vim
+* [ulauncher](https://ulauncher.io) for app launching 
+* [Kitty](https://sw.kovidgoyal.net/kitty/) terminal (i3 binding: Ctrl-Enter)
+* [Files](https://apps.gnome.org/Nautilus/) i prefer the nautilus file manager (i3 binding: Ctrl-N)
 * Firefox browser (http) and amfora client (gemini)
 
 ![My destkop](void.jpg)  
@@ -30,25 +30,24 @@ Void runs fast on laptop, desktop and even a generation 1 raspberry pi, a testam
 
 ### antiX
 
-Easier setup, nearly no consultation with a manual needed. Debian repository access. runit init system. Generally takes me an extra step or two to ste up audio.
+Easier setup, nearly no consultation with a manual needed. Debian repository access. runit init system. May take an extra step or two to set up audio. Uses standard debian repos.
 
 ### Fish Shell notes
 
 * Autocomplete on by default. Tab/press right to accept.
 * ```fish_config``` to launch web browser to select Terminal fonts, colors, prompts, functions, etc. 
-* I'm using the fisher plugin manager, primarily to install [z](https://github.com/jethrokuan/z) jump command. Also useful installing various powerline bars, prompts.
 * Built-in syntax highlighting of commands.
 * I have vimkeys on in Fish option. Fish shows what mode you are in and works well with autocomplete. Set ```fish_vi_key_bindings``` inside config.fish
 * Any newly opened terminal will autostart inside the last used directory. See ```.config/fish/conf.d/starting_dir.fish``` for details.
 
 ### Essential command line programs
 
-* I use the non-slop Vim classic.
+* vim classic
 * ```tldr``` command line helper which lists how to use most command line software. [info](https://tldr.sh/)
 * ```vimwiki``` which I use to create and edit a huge personal wiki file for notes, brainstorming, copying down info, listing movies to watch, books I've read, etc etc. [info](https://opensource.com/article/18/6/vimwiki-gitlab-notes)
 * ```pyradio``` which I use to stream music. See [my article](https://opensource.com/article/19/11/pyradio).
 * ```git``` version control system. I use GitHub, Tildegit and [Keybase Git](https://keybase.io/blog/encrypted-git-for-everyone).
-* ```vpm``` - the "void package manager" which wraps around xbps
+* ```vpm``` - the "void package manager" which wraps around xbps, on Void Linux.
 
 ### PATH
 
@@ -66,17 +65,15 @@ The config files in this repo are inside config, but should be titled .config wi
 
 I use vim-plug for managing plugins.
 
+In 2026 I switched to the non-slop [Vim classic](https://vim-classic.org/) as my editor of choice.
+
 ### Plug-ins
+
+I'm using vim-plug. To add a plugin run ```:PlugInstall``` and it downloads into the proper folder.
 
 * [Goyo](https://github.com/junegunn/goyo.vim) - minimalist writing app. ```:Goyo``` to toggle it on/off.
 * [Vimwiki](https://vimwiki.github.io/) - a vim-based personal wiki / knowledge repository. I use this extensively but it's for internal use only on my own machine. ```\ww``` (aka 'leader-w-w') to turn on, or my shortcut function ```vimwiki``` to jump into it.
 * [vim-sensible](https://www.vim.org/scripts/script.php?script_id=4391) - provides sensible basic defaults in vim. Includes: backspace in insert mode, begin search while typing out match string, make whitespace prettier, show at least one line above cursor, autoload file changes, improve finding matching open and close tags
-* [Nerd-Tree](https://github.com/scrooloose/nerdtree) - make vim work more like an IDE with left-side file view. I added a shortcut so *Control-N* toggles the filetree open and closed. Without that you have to type ```NERDTreeToggle``` (case-sensitive). 
-* [Markdown Preview](https://github.com/iamcco/markdown-preview.nvim) - Runs very fast. Starts a local server and opens your browser to preview Markdown as you're writing it live. As you move in your markdown file it scrolls to your location in the browser.  ```:MarkdownPreview``` to begin or end.
-* Prettier - Auto tidy up my code
-* fff - use fff as a file opener
-
-When I want to add a new plugin I simply add a single line to my init.lua, then run ```:PlugInstall``` and it downloads into the proper folder.
 
 ### lxdm
 
