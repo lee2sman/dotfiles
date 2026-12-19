@@ -15,7 +15,7 @@ sudo apt upgrade
 
 # Installing my programs
 echo "Installing my default programs (will fail and stop installing if a program is not found)..." \n
-sudo apt git i3 dmenu polybar fish pandoc mplayer sox ffmpeg vlc rsync xclip chafa netsurf dillo espeak-ng batcat ffmpeg fastfetch curl offpunk w3m links kitty pulseaudio-utils volumeicon-alsa upower love imagemagick filezilla fzf yt-dlp pipx
+sudo apt git i3 dmenu polybar fish pandoc mplayer sox ffmpeg vlc rsync xclip chafa netsurf dillo espeak-ng batcat ffmpeg fastfetch curl offpunk w3m links kitty pulseaudio-utils volumeicon-alsa upower love imagemagick filezilla fzf yt-dlp pipx nautilus
 
 echo "Installing ulauncher"
 sudo add-apt-repository universe -y && sudo add-apt-repository ppa:agornostal/ulauncher -y && sudo apt update && sudo apt install ulauncher
