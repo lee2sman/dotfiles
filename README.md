@@ -18,8 +18,11 @@ I have multiple computers and currently use both Void Linux (independent distro,
 * [Files](https://apps.gnome.org/Nautilus/) i prefer the nautilus file manager (i3 binding: Ctrl-N)
 * Firefox browser (http) and amfora client (gemini)
 
-![My destkop](void.jpg)  
-*Void linux + i3. on left: fastfetch on top, neovim below, both in kitty terminals. on right, Falkon browser. bottom bar is polybar.*  
+![Void Linux with i3](void.jpg)  
+*Void linux on dell xps 13 with i3 window manager. on left: fastfetch on top, neovim below, both in kitty terminal. on right, Falkon browser. bottom bar is polybar.*  
+
+![antiX running on 11-yr old macbook air](antix-screenshot.jpg)  
+*antiX Linux running on an 11 yr old macbook air, showing i3 window manager with fastfetch and vim classic in kitty terminal, and falkon browser. bottom bar is polybar.*
 
 ![Screenshot](screenshot.png)  
 *Screenshot of Terminology terminal, showing an earlier version of this document being edited, with :Goyo focuswriter on*
